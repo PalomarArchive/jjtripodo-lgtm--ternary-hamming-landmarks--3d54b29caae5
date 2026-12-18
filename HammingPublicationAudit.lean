@@ -1,0 +1,17 @@
+import HammingPublication
+#print axioms TernaryLower.homogeneous_interpolation_count
+#print axioms TernaryLower.finite_off_diagonal_count
+#print axioms TernaryLower.logarithmic_tail_of_split_gram
+#print axioms TernaryLower.rational_low_rank_alphabet_count
+#print axioms TernaryLower.integer_projector_log_bound
+#print axioms TernaryLower.projector_entry_bounds
+#print axioms TernaryLower.logarithmic_excess_from_projector
+#print axioms TernaryLower.split_projector
+#print axioms TernaryLower.sum_two_columns
+#print axioms TernaryLower.sum_one_column
+#print axioms TernaryLower.OA2_contrast_moment
+#print axioms TernaryLower.landmark_projector_identities
+#print axioms TernaryLower.logarithmic_excess
+#print axioms TernaryLower.logarithmic_excess_real
+#print axioms Campaign.GlobalHamming.exists_linear_hamming_saturating_sets
+#print axioms Campaign.GlobalHamming.manuscript_two_sided

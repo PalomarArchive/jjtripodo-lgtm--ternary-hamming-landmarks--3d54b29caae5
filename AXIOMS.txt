@@ -1,0 +1,18 @@
+'TernaryLower.homogeneous_interpolation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.finite_off_diagonal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.logarithmic_tail_of_split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.rational_low_rank_alphabet_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.integer_projector_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.projector_entry_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.logarithmic_excess_from_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.split_projector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.sum_two_columns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.sum_one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.OA2_contrast_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.landmark_projector_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.logarithmic_excess' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.logarithmic_excess_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Campaign.GlobalHamming.exists_linear_hamming_saturating_sets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'Campaign.GlobalHamming.manuscript_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]

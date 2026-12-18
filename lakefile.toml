@@ -1,0 +1,420 @@
+name = "TernaryHamming"
+version = "1.0.0"
+defaultTargets = ["HammingPublicationAudit", "HammingManuscriptCorollaries"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "0ed37c9258f123a2c76a2175596f75c2bd50f941"
+
+[[lean_lib]]
+name = "ActiveSampler"
+roots = ["ActiveSampler"]
+
+[[lean_lib]]
+name = "ActualOccupancyUnion"
+roots = ["ActualOccupancyUnion"]
+
+[[lean_lib]]
+name = "ActualSingletons"
+roots = ["ActualSingletons"]
+
+[[lean_lib]]
+name = "ActualTriangularBudget"
+roots = ["ActualTriangularBudget"]
+
+[[lean_lib]]
+name = "ActualWalk"
+roots = ["ActualWalk"]
+
+[[lean_lib]]
+name = "AtomControls"
+roots = ["AtomControls"]
+
+[[lean_lib]]
+name = "AverageThreshold"
+roots = ["AverageThreshold"]
+
+[[lean_lib]]
+name = "BadOccupancyMatching"
+roots = ["BadOccupancyMatching"]
+
+[[lean_lib]]
+name = "Balance"
+roots = ["Balance"]
+
+[[lean_lib]]
+name = "BlockGram"
+roots = ["BlockGram"]
+
+[[lean_lib]]
+name = "BlockLaw"
+roots = ["BlockLaw"]
+
+[[lean_lib]]
+name = "CollisionArithmetic"
+roots = ["CollisionArithmetic"]
+
+[[lean_lib]]
+name = "CollisionLaw"
+roots = ["CollisionLaw"]
+
+[[lean_lib]]
+name = "Concentration"
+roots = ["Concentration"]
+
+[[lean_lib]]
+name = "ConditionalPhaseTail"
+roots = ["ConditionalPhaseTail"]
+
+[[lean_lib]]
+name = "CoordinateEnergy"
+roots = ["CoordinateEnergy"]
+
+[[lean_lib]]
+name = "CountedUnion"
+roots = ["CountedUnion"]
+
+[[lean_lib]]
+name = "DenseColumnPhases"
+roots = ["DenseColumnPhases"]
+
+[[lean_lib]]
+name = "DistinctRows"
+roots = ["DistinctRows"]
+
+[[lean_lib]]
+name = "EndpointUnion"
+roots = ["EndpointUnion"]
+
+[[lean_lib]]
+name = "EntropyTensor"
+roots = ["EntropyTensor"]
+
+[[lean_lib]]
+name = "ExpEntropy"
+roots = ["ExpEntropy"]
+
+[[lean_lib]]
+name = "ExtractionControls"
+roots = ["ExtractionControls"]
+
+[[lean_lib]]
+name = "FamilyPatternTail"
+roots = ["FamilyPatternTail"]
+
+[[lean_lib]]
+name = "FiberPairing"
+roots = ["FiberPairing"]
+
+[[lean_lib]]
+name = "FiniteMean"
+roots = ["FiniteMean"]
+
+[[lean_lib]]
+name = "FiniteProbability"
+roots = ["FiniteProbability"]
+
+[[lean_lib]]
+name = "FullCubeSaturation"
+roots = ["FullCubeSaturation"]
+
+[[lean_lib]]
+name = "FullTableTail"
+roots = ["FullTableTail"]
+
+[[lean_lib]]
+name = "GaussianControls"
+roots = ["GaussianControls"]
+
+[[lean_lib]]
+name = "GaussianLattice"
+roots = ["GaussianLattice"]
+
+[[lean_lib]]
+name = "GaussianMean"
+roots = ["GaussianMean"]
+
+[[lean_lib]]
+name = "GaussianScalar"
+roots = ["GaussianScalar"]
+
+[[lean_lib]]
+name = "GaussianTaylor"
+roots = ["GaussianTaylor"]
+
+[[lean_lib]]
+name = "GlobalControls"
+roots = ["GlobalControls"]
+
+[[lean_lib]]
+name = "GlobalEvents"
+roots = ["GlobalEvents"]
+
+[[lean_lib]]
+name = "GlobalSaturation"
+roots = ["GlobalSaturation"]
+
+[[lean_lib]]
+name = "GoodFamily"
+roots = ["GoodFamily"]
+
+[[lean_lib]]
+name = "GramEnergy"
+roots = ["GramEnergy"]
+
+[[lean_lib]]
+name = "HammingAnnihilator"
+roots = ["HammingAnnihilator"]
+
+[[lean_lib]]
+name = "HammingLowRank"
+roots = ["HammingLowRank"]
+
+[[lean_lib]]
+name = "HammingManuscriptCorollaries"
+roots = ["HammingManuscriptCorollaries"]
+
+[[lean_lib]]
+name = "HammingManuscriptLower"
+roots = ["HammingManuscriptLower"]
+
+[[lean_lib]]
+name = "HammingOA2Moments"
+roots = ["HammingOA2Moments"]
+
+[[lean_lib]]
+name = "HammingPhysicalBound"
+roots = ["HammingPhysicalBound"]
+
+[[lean_lib]]
+name = "HammingPhysicalReduction"
+roots = ["HammingPhysicalReduction"]
+
+[[lean_lib]]
+name = "HammingPolynomial"
+roots = ["HammingPolynomial"]
+
+[[lean_lib]]
+name = "HammingProjectorAlgebra"
+roots = ["HammingProjectorAlgebra"]
+
+[[lean_lib]]
+name = "HammingProjectorFinal"
+roots = ["HammingProjectorFinal"]
+
+[[lean_lib]]
+name = "HammingPublication"
+roots = ["HammingPublication"]
+
+[[lean_lib]]
+name = "HammingPublicationAudit"
+roots = ["HammingPublicationAudit"]
+
+[[lean_lib]]
+name = "Herbst"
+roots = ["Herbst"]
+
+[[lean_lib]]
+name = "HierarchyPhase"
+roots = ["HierarchyPhase"]
+
+[[lean_lib]]
+name = "HierarchyRealization"
+roots = ["HierarchyRealization"]
+
+[[lean_lib]]
+name = "HierarchySampling"
+roots = ["HierarchySampling"]
+
+[[lean_lib]]
+name = "IndexedProduct"
+roots = ["IndexedProduct"]
+
+[[lean_lib]]
+name = "InjectionMarginal"
+roots = ["InjectionMarginal"]
+
+[[lean_lib]]
+name = "IntegerGaussianExpectation"
+roots = ["IntegerGaussianExpectation"]
+
+[[lean_lib]]
+name = "Kernels"
+roots = ["Kernels"]
+
+[[lean_lib]]
+name = "LargeAdmission"
+roots = ["LargeAdmission"]
+
+[[lean_lib]]
+name = "LargePhaseTail"
+roots = ["LargePhaseTail"]
+
+[[lean_lib]]
+name = "LazyBinomial"
+roots = ["LazyBinomial"]
+
+[[lean_lib]]
+name = "LogMGF"
+roots = ["LogMGF"]
+
+[[lean_lib]]
+name = "Lower"
+roots = ["Lower"]
+
+[[lean_lib]]
+name = "MatchingControls"
+roots = ["MatchingControls"]
+
+[[lean_lib]]
+name = "MatchingEncoding"
+roots = ["MatchingEncoding"]
+
+[[lean_lib]]
+name = "MatchingMultiplicity"
+roots = ["MatchingMultiplicity"]
+
+[[lean_lib]]
+name = "OccupancyCounts"
+roots = ["OccupancyCounts"]
+
+[[lean_lib]]
+name = "OccupancyEntropyBound"
+roots = ["OccupancyEntropyBound"]
+
+[[lean_lib]]
+name = "OriginalLabels"
+roots = ["OriginalLabels"]
+
+[[lean_lib]]
+name = "OrthogonalArray"
+roots = ["OrthogonalArray"]
+
+[[lean_lib]]
+name = "PatternCounting"
+roots = ["PatternCounting"]
+
+[[lean_lib]]
+name = "PatternPhysicalJoin"
+roots = ["PatternPhysicalJoin"]
+
+[[lean_lib]]
+name = "PatternTail"
+roots = ["PatternTail"]
+
+[[lean_lib]]
+name = "PhaseTableSwap"
+roots = ["PhaseTableSwap"]
+
+[[lean_lib]]
+name = "PhaseTailControls"
+roots = ["PhaseTailControls"]
+
+[[lean_lib]]
+name = "PhaseUpdates"
+roots = ["PhaseUpdates"]
+
+[[lean_lib]]
+name = "PhysicalEndpoints"
+roots = ["PhysicalEndpoints"]
+
+[[lean_lib]]
+name = "PhysicalInterface"
+roots = ["PhysicalInterface"]
+
+[[lean_lib]]
+name = "ProbabilityControls"
+roots = ["ProbabilityControls"]
+
+[[lean_lib]]
+name = "ProductEntropy"
+roots = ["ProductEntropy"]
+
+[[lean_lib]]
+name = "ProductExpEntropy"
+roots = ["ProductExpEntropy"]
+
+[[lean_lib]]
+name = "Resampling"
+roots = ["Resampling"]
+
+[[lean_lib]]
+name = "SaturationJoin"
+roots = ["SaturationJoin"]
+
+[[lean_lib]]
+name = "ScaleConstants"
+roots = ["ScaleConstants"]
+
+[[lean_lib]]
+name = "SeparatedSlices"
+roots = ["SeparatedSlices"]
+
+[[lean_lib]]
+name = "SetAdmission"
+roots = ["SetAdmission"]
+
+[[lean_lib]]
+name = "ShiftedAtoms"
+roots = ["ShiftedAtoms"]
+
+[[lean_lib]]
+name = "SliceExpectation"
+roots = ["SliceExpectation"]
+
+[[lean_lib]]
+name = "SliceGram"
+roots = ["SliceGram"]
+
+[[lean_lib]]
+name = "SlotSampling"
+roots = ["SlotSampling"]
+
+[[lean_lib]]
+name = "SmallSliceExpectation"
+roots = ["SmallSliceExpectation"]
+
+[[lean_lib]]
+name = "SmallSupports"
+roots = ["SmallSupports"]
+
+[[lean_lib]]
+name = "SparseArithmetic"
+roots = ["SparseArithmetic"]
+
+[[lean_lib]]
+name = "SparseScale"
+roots = ["SparseScale"]
+
+[[lean_lib]]
+name = "SuffixBalance"
+roots = ["SuffixBalance"]
+
+[[lean_lib]]
+name = "TableControls"
+roots = ["TableControls"]
+
+[[lean_lib]]
+name = "TernaryBasis"
+roots = ["TernaryBasis"]
+
+[[lean_lib]]
+name = "ThresholdGlue"
+roots = ["ThresholdGlue"]
+
+[[lean_lib]]
+name = "Triangular"
+roots = ["Triangular"]
+
+[[lean_lib]]
+name = "UniformBlockTail"
+roots = ["UniformBlockTail"]
+
+[[lean_lib]]
+name = "UniformPartition"
+roots = ["UniformPartition"]
+
+[[lean_lib]]
+name = "WithoutReplacement"
+roots = ["WithoutReplacement"]
