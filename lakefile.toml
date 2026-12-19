@@ -1,11 +1,11 @@
 name = "TernaryHamming"
-version = "1.0.0"
-defaultTargets = ["HammingPublicationAudit", "HammingManuscriptCorollaries"]
+version = "1.1.0"
+defaultTargets = ["Solution", "HammingPublicationAudit", "HammingManuscriptCorollaries"]
 
 [[require]]
 name = "mathlib"
 scope = "leanprover-community"
-rev = "0ed37c9258f123a2c76a2175596f75c2bd50f941"
+rev = "v4.35.0"
 
 [[lean_lib]]
 name = "ActiveSampler"
@@ -50,6 +50,10 @@ roots = ["BlockGram"]
 [[lean_lib]]
 name = "BlockLaw"
 roots = ["BlockLaw"]
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
 
 [[lean_lib]]
 name = "CollisionArithmetic"
@@ -378,6 +382,10 @@ roots = ["SmallSliceExpectation"]
 [[lean_lib]]
 name = "SmallSupports"
 roots = ["SmallSupports"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
 
 [[lean_lib]]
 name = "SparseArithmetic"

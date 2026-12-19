@@ -1,4 +1,6 @@
-import Balance
+module
+public import Balance
+@[expose] public section
 
 namespace Campaign.TriangularHamming
 

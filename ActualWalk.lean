@@ -1,6 +1,14 @@
-import LazyBinomial
-import ProductEntropy
-import Triangular
+module
+public import LazyBinomial
+public import ProductEntropy
+public import Triangular
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 
 namespace Campaign.TernaryAtom
 open scoped BigOperators
@@ -20,7 +28,6 @@ theorem mean_three (f : F3 → ℝ) : mean f=(f 0+f 1+f 2)/3 := by
   unfold mean
   change (∑ a : Fin 3, f a)/(3:ℝ)=_
   rw [Fin.sum_univ_three]
-  rfl
 
 theorem atomMass_zero (k : ℤ) : atomMass 0 k=delta k := by
   simp [atomMass,walk,delta,eq_comm]

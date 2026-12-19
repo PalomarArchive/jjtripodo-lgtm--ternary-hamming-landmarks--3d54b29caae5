@@ -1,4 +1,6 @@
-import EntropyTensor
+module
+public import EntropyTensor
+@[expose] public section
 
 namespace Campaign.FiniteConcentration
 open scoped BigOperators

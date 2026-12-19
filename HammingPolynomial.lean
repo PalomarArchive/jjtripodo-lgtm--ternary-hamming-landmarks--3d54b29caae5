@@ -1,10 +1,20 @@
-import Mathlib.LinearAlgebra.Dimension.Finite
-import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-import Mathlib.RingTheory.MvPolynomial.Homogeneous
-import Mathlib.Data.Sym.Card
-import Mathlib.LinearAlgebra.Finsupp.Supported
-import Mathlib.LinearAlgebra.Dimension.Constructions
-import Mathlib.LinearAlgebra.StdBasis
+module
+public import Mathlib.LinearAlgebra.Dimension.Finite
+public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+public import Mathlib.RingTheory.MvPolynomial.Homogeneous
+public import Mathlib.Data.Sym.Card
+public import Mathlib.LinearAlgebra.Finsupp.Supported
+public import Mathlib.LinearAlgebra.Dimension.Constructions
+public import Mathlib.LinearAlgebra.StdBasis
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 
 namespace TernaryLower
 open MvPolynomial
@@ -57,15 +67,15 @@ theorem homogeneous_interpolation_count {ι : Type} [Fintype ι] [DecidableEq ι
   let T := { d : σ →₀ ℕ | d.degree = s }
   letI : Fintype T := Fintype.ofEquiv (Sym σ s) (degreeEquiv σ s).symm
   letI : FiniteDimensional ℚ V := by
-    rw [show V = Finsupp.supported ℚ ℚ T from
+    rw [show V = AddMonoidAlgebra.supported ℚ ℚ T from
       homogeneousSubmodule_eq_finsupp_supported σ ℚ s]
-    exact FiniteDimensional.of_injective (Finsupp.supportedEquivFinsupp (R := ℚ) T).toLinearMap
-      (Finsupp.supportedEquivFinsupp (R := ℚ) T).injective
+    exact FiniteDimensional.of_injective (AddMonoidAlgebra.supportedEquivFinsupp (R := ℚ) T).toLinearMap
+      (AddMonoidAlgebra.supportedEquivFinsupp (R := ℚ) T).injective
   have dim_eq : Module.finrank ℚ V = (h+s).choose s := by
-    rw [show V = Finsupp.supported ℚ ℚ T from
+    rw [show V = AddMonoidAlgebra.supported ℚ ℚ T from
       homogeneousSubmodule_eq_finsupp_supported σ ℚ s]
     calc
-      _ = Module.finrank ℚ (T →₀ ℚ) := (Finsupp.supportedEquivFinsupp (R := ℚ) T).finrank_eq
+      _ = Module.finrank ℚ (T →₀ ℚ) := (AddMonoidAlgebra.supportedEquivFinsupp (R := ℚ) T).finrank_eq
       _ = Fintype.card T  := Module.finrank_finsupp_self ℚ
       _ = Fintype.card (Sym σ s) := Fintype.card_congr (degreeEquiv σ s)
       _ = _ := by rw [Sym.card_sym_eq_choose]; simp [σ]

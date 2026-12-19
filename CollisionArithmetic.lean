@@ -1,6 +1,17 @@
-import ScaleConstants
+module
+public import ScaleConstants
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 
 namespace Campaign.GlobalHamming
+attribute [local irreducible] Campaign.GlobalHamming.blocks
 
 theorem cubic_power_beats_quartic {d : ℕ} (hd : 50≤d) : 324*d^4<3^d := by
   induction d,hd using Nat.le_induction with
@@ -38,9 +49,9 @@ theorem dimension_minimal {d : ℕ} (hd : 1<d) :
   rw [he,pow_succ]
   omega
 
-theorem large_dimension_bounds {d : ℕ} (hd : 3^blocks≤d) :
-    50≤d ∧ blocks≤d ∧ blocks≤Nat.clog 3 d := by
-  have hself : blocks≤3^blocks := by
+theorem large_dimension_bounds_aux (b : ℕ) (hb : 50 ≤ b) {d : ℕ} (hd : 3^b≤d) :
+    50≤d ∧ b≤d ∧ b≤Nat.clog 3 d := by
+  have hself : b≤3^b := by
     have ht (n : ℕ) : n≤3^n := by
       induction n with
       | zero => simp
@@ -48,10 +59,13 @@ theorem large_dimension_bounds {d : ℕ} (hd : 3^blocks≤d) :
         rw [pow_succ (3:ℕ) n]
         have hp : 0<3^n := by positivity
         omega
-    exact ht blocks
-  have hb := blocks_ge_fifty
-  refine ⟨by omega,by omega,?_⟩
+    exact ht b
+  refine ⟨hb.trans (hself.trans hd), hself.trans hd, ?_⟩
   have hc := Nat.clog_mono_right 3 hd
-  simpa only [Nat.clog_pow 3 blocks (by norm_num)] using hc
+  simpa only [Nat.clog_pow 3 b (by norm_num)] using hc
+
+theorem large_dimension_bounds {d : ℕ} (hd : 3^blocks≤d) :
+    50≤d ∧ blocks≤d ∧ blocks≤Nat.clog 3 d :=
+  large_dimension_bounds_aux blocks blocks_ge_fifty hd
 
 end Campaign.GlobalHamming

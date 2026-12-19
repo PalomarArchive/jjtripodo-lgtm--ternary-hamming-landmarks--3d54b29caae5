@@ -4,12 +4,12 @@ John Tripodo, 18 December 2026.
 
 For a nonempty set of distinct landmarks in the ternary Hamming cube, call it saturated if every distinct endpoint pair has different distances to at least two thirds of the landmarks. The main result gives saturated sets of size at most Kd for all positive dimensions d, and for d ≥ 2 every saturated set S satisfies |S| ≥ 2d+1+(3/5)log₂|S|. The universal upper-bound constant is enormous; this is an asymptotic existence theorem, not a practical construction.
 
-## Formal proof and scope
+The manuscript was submitted to Hexagon as 2612.04080. The proof and manuscript were produced primarily with AI agents under John Tripodo's direction. Independent machine checking is reported, without any claim of human mathematical checking or understanding.
 
-The original independently replayed proof sources are preserved in this repository, with Lean 4.31.0-rc1 and Mathlib pinned. The combined statement is `Campaign.GlobalHamming.manuscript_two_sided` in `HammingPublication.lean`; see `HammingPublicationAudit.lean` and the archived axiom transcript `AXIOMS.txt`. The latter lists only propext, Classical.choice and Quot.sound. `HammingManuscriptCorollaries.lean` includes the displayed dimension-only lower bound and the dimension-one result. The fractional-support corollary in the manuscript is a written argument.
+## Formal proof
 
-Build with the pinned toolchain, using `lake exe cache get` and `lake build`. To inspect the main axiom dependencies, run `lake env lean --trust=0 HammingPublicationAudit.lean`. The source release retains the historical checked proof; its repository packaging has not been replayed on the historical toolchain in the current environment. Migration to Palomar’s current toolchain and Comparator verification remain pending. No Palomar registration is claimed.
+Lean 4.35.0 / Mathlib v4.35.0 pinned. The selected theorem is `Campaign.GlobalHamming.manuscript_two_sided` in `HammingPublication.lean`. `Challenge.lean` independently states the exact headline and definitions without importing the proof; its placeholder is intentional and is not imported by the solution. `Solution.lean` imports the actual proof. `HammingPublicationAudit.lean` prints the axiom dependencies. `HammingManuscriptCorollaries.lean` contains the dimension-only logarithmic bound and the dimension-one result. The fractional-support corollary is a written argument.
 
-## Provenance and licence
+Use `lake exe cache get` and `lake build` to reproduce; run `lake env lean --trust=0 HammingPublicationAudit.lean` to inspect axiom dependencies. See `comparator.json` and `formalization.yaml` for exact registration scope. The historical proof is retained at commit df04e47e19774dde100cfc12b4ec51a207a5ee6a (Lean 4.31.0-rc1); this release migrates it to the supported current toolchain. No external registry acceptance is claimed.
 
-The mathematics, Lean proof and manuscript were produced primarily with AI research agents under the direction of John Tripodo. Independent machine checks are reported, without any claim of human mathematical checking or understanding. Lean source code is licensed under Apache-2.0.
+Lean sources licensed under Apache-2.0.

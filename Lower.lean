@@ -1,44 +1,54 @@
-import Mathlib.Data.Nat.Choose.Bounds
-import Mathlib.InformationTheory.Hamming
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+public import Mathlib.Data.Nat.Choose.Bounds
+public import Mathlib.InformationTheory.Hamming
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 
 /- A direct energy proof. No orthogonal-array or dimension lemmas are needed. -/
 namespace TernaryLower
 open Finset
-private abbrev A := ZMod 3
+abbrev A := ZMod 3
 variable {d : ℕ}
-private abbrev Word (d : ℕ) := Fin d → A
-private def diff (a b : A) : ℤ := if a ≠ b then 1 else 0
-private def gap (a b c : A) : ℤ := diff a b - diff a c
-private def tie (g : ℤ) : ℤ := if g = 0 then 1 else 0
-private def z (a b : A) : ℤ := if a = b then 2 else -1
+abbrev Word (d : ℕ) := Fin d → A
+def diff (a b : A) : ℤ := if a ≠ b then 1 else 0
+def gap (a b c : A) : ℤ := diff a b - diff a c
+def tie (g : ℤ) : ℤ := if g = 0 then 1 else 0
+def z (a b : A) : ℤ := if a = b then 2 else -1
 
-private theorem singleId : ∀ a b : A,
+theorem singleId : ∀ a b : A,
     z a b * z a b + 2 * z a b = 9 * tie (gap a (b+1) (b+2)) - 1 := by decide
 
 set_option maxRecDepth 4096 in
 set_option maxHeartbeats 1000000 in
-private theorem pairId : ∀ a b c e : A,
+theorem pairId : ∀ a b c e : A,
     z a b * z c e = 3 * (tie (gap a (b+1) (b+2) + gap c (e+1) (e+2)) +
                             tie (gap a (b+1) (b+2) + gap c (e+2) (e+1))) - 2 := by decide
 
-private theorem shift : ∀ a : A, a+1 ≠ a+2 := by decide
+theorem shift : ∀ a : A, a+1 ≠ a+2 := by decide
 
-private theorem dist (w x y : Word d) :
+theorem dist (w x y : Word d) :
     (hammingDist w x : ℤ) - hammingDist w y = ∑ i, gap (w i) (x i) (y i) := by
   have h (v : Word d) : (hammingDist w v : ℤ) = ∑ i, diff (w i) (v i) := by
     simp only [hammingDist, diff, ← sum_filter, sum_const, nsmul_eq_mul, mul_one]
   rw [h, h, ← sum_sub_distrib]
   rfl
 
-private def Sat (S : Finset (Word d)) : Prop :=
+def Sat (S : Finset (Word d)) : Prop :=
   ∀ x y : Word d, x ≠ y →
     2*S.card ≤ 3*(S.filter (fun w => hammingDist w x ≠ hammingDist w y)).card
 
 variable {S : Finset (Word d)}
-private theorem bound (h : Sat S) (x y : Word d) (hne : x ≠ y) :
+theorem bound (h : Sat S) (x y : Word d) (hne : x ≠ y) :
     3 * ∑ w ∈ S, tie (∑ i, gap (w i) (x i) (y i)) ≤ (S.card : ℤ) := by
   simp only [← dist, tie, sub_eq_zero, Nat.cast_inj, ← sum_filter, sum_const, nsmul_eq_mul,
     mul_one]
@@ -46,11 +56,11 @@ private theorem bound (h : Sat S) (x y : Word d) (hne : x ≠ y) :
   have hh' := h x y hne
   exact (show ∀ a b n : ℕ, a+b=n → 2*n ≤ 3*b → 3*(a:ℤ) ≤ n by intros; omega) _ _ _ hh hh'
 
-private def one (i : Fin d) (u : A) : Word d := fun k => if k = i then u else 0
-private def two (i j : Fin d) (u v : A) : Word d :=
+def one (i : Fin d) (u : A) : Word d := fun k => if k = i then u else 0
+def two (i j : Fin d) (u v : A) : Word d :=
   fun k => if k = i then u else if k = j then v else 0
 
-private theorem diag (h : Sat S) (i : Fin d) (a : A) :
+theorem diag (h : Sat S) (i : Fin d) (a : A) :
     ∑ w ∈ S, (z (w i) a * z (w i) a + 2 * z (w i) a) ≤ 2 * (S.card : ℤ) := by
   have hh := bound h (one i (a+1)) (one i (a+2)) (by
     intro e
@@ -66,7 +76,7 @@ private theorem diag (h : Sat S) (i : Fin d) (a : A) :
   simp only [singleId, sum_sub_distrib, ← mul_sum, sum_const, nsmul_eq_mul, mul_one]
   omega
 
-private theorem twoBound (h : Sat S) (i j : Fin d) (hij : i ≠ j) (a b c : A) :
+theorem twoBound (h : Sat S) (i j : Fin d) (hij : i ≠ j) (a b c : A) :
     3 * ∑ w ∈ S, tie (gap (w i) (a+1) (a+2) + gap (w j) b c) ≤ (S.card : ℤ) := by
   have hh := bound h (two i j (a+1) b) (two i j (a+2) c) (by
     intro e
@@ -80,14 +90,14 @@ private theorem twoBound (h : Sat S) (i j : Fin d) (hij : i ≠ j) (a b c : A) :
     · simp [hij.symm]
   simpa only [eq] using hh
 
-private theorem cross (h : Sat S) (i j : Fin d) (hij : i ≠ j) (a b : A) :
+theorem cross (h : Sat S) (i j : Fin d) (hij : i ≠ j) (a b : A) :
     ∑ w ∈ S, z (w i) a * z (w j) b ≤ 0 := by
   have h₁ := twoBound h i j hij a (b+1) (b+2)
   have h₂ := twoBound h i j hij a (b+2) (b+1)
   simp only [pairId, sum_sub_distrib, ← mul_sum, sum_add_distrib, sum_const, nsmul_eq_mul]
   omega
 
-private theorem energy (h : Sat S) (u : Word d) :
+theorem energy (h : Sat S) (u : Word d) :
     ∑ w ∈ S, (1 + ∑ i, z (w i) (u i))^2 ≤ (S.card : ℤ)*(2*d+1) := by
   let Z (w : Word d) (i : Fin d) := z (w i) (u i)
   have row (i : Fin d) :
@@ -130,9 +140,9 @@ theorem rao {d : ℕ} (S : Finset (Fin d → ZMod 3)) (hn : S.Nonempty)
     linarith
   omega
 
-private theorem center : ∀ a b : A, z a b + z a (b+1) + z a (b+2) = 0 := by decide
+theorem center : ∀ a b : A, z a b + z a (b+1) + z a (b+2) = 0 := by decide
 
-private theorem zeroSum (f : Word d → A → ℤ)
+theorem zeroSum (f : Word d → A → ℤ)
     (hc : ∀ w a, f w a + f w (a+1) + f w (a+2) = 0)
     (hs : ∀ a, ∑ w ∈ S, f w a ≤ 0) (a : A) : ∑ w ∈ S, f w a = 0 := by
   have e : ∑ w ∈ S, (f w a + f w (a+1) + f w (a+2)) = 0 := by simp [hc]
@@ -142,7 +152,7 @@ private theorem zeroSum (f : Word d → A → ℤ)
   have h₂ := hs (a+2)
   omega
 
-private theorem meanZero (h : Sat S) (i : Fin d) (a : A) :
+theorem meanZero (h : Sat S) (i : Fin d) (a : A) :
     ∑ w ∈ S, z (w i) a = 0 := by
   apply zeroSum (S := S) (fun w b => z (w i) b) (fun w b => center (w i) b) _ a
   intro b

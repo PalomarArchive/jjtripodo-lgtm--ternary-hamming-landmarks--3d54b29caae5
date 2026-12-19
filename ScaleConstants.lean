@@ -1,5 +1,15 @@
-import ActiveSampler
-import Mathlib.Data.Nat.Log
+module
+public import ActiveSampler
+public import Mathlib.Data.Nat.Log
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 
 namespace Campaign.GlobalHamming
 open scoped BigOperators

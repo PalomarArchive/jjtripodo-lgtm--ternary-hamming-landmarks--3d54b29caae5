@@ -1,5 +1,7 @@
-import SuffixBalance
-import TernaryBasis
+module
+public import SuffixBalance
+public import TernaryBasis
+@[expose] public section
 
 namespace Campaign.TriangularHamming
 open scoped BigOperators
@@ -81,7 +83,7 @@ theorem slice_gram {l n : ℕ} {J : Type*} [DecidableEq J]
     rw [heq, slice_basis_same]
     simp
   · have hneq : (j,s) ≠ (k,t) := by intro he; exact hjk (congrArg Prod.fst he)
-    rw [if_neg hneq]
+    rw [ite_eq_right hneq]
     have hcross := slice_basis_cross g a (columns j) (columns k) (hinj.ne hjk)
       (offset j) (offset k) s t
     calc

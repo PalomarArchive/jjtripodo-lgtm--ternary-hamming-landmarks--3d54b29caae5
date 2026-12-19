@@ -1,5 +1,7 @@
-import GaussianMean
-import Resampling
+module
+public import GaussianMean
+public import Resampling
+@[expose] public section
 
 namespace Campaign.GaussianBudget
 open scoped BigOperators
@@ -59,7 +61,7 @@ theorem phase_update_sq {R I A : Type*} [Fintype R] [Nonempty R] [Fintype I] [De
   have hq : 0≤b*c/Fintype.card R := by positivity
   have hd : (∑ t, (delta t)^2)≤4 := hphase a (w i)
   have hr : b*(c*(∑ t, (delta t)^2)/Fintype.card R)≤4*(b*c/Fintype.card R) := by
-    convert mul_le_mul_of_nonneg_left hd hq using 1 <;> first | rfl | ring
+    convert mul_le_mul_of_nonneg_left hd hq using 1 <;> ring
   have ht' := ht.trans hr
   have hl := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (gradient E b z) delta
   have hgn : 0≤∑ t, (gradient E b z t)^2 := Finset.sum_nonneg (fun t _ => sq_nonneg _)

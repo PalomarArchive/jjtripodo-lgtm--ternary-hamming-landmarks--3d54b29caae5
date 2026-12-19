@@ -1,4 +1,6 @@
-import OrthogonalArray
+module
+public import OrthogonalArray
+@[expose] public section
 
 namespace Campaign.TriangularHamming
 

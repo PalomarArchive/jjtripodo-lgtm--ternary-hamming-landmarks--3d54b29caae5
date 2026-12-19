@@ -1,3 +1,6 @@
+Checking HammingPublication
+'Campaign.GlobalHamming.manuscript_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HammingPublicationAudit
 'TernaryLower.homogeneous_interpolation_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TernaryLower.finite_off_diagonal_count' depends on axioms: [propext, Classical.choice, Quot.sound]
 'TernaryLower.logarithmic_tail_of_split_gram' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -16,3 +19,7 @@
  Classical.choice,
  Quot.sound]
 'Campaign.GlobalHamming.manuscript_two_sided' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking HammingManuscriptCorollaries
+'TernaryLower.logarithmic_excess_dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TernaryLower.one_dimension_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Solution

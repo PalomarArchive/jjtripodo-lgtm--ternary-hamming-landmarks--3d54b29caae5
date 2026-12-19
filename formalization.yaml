@@ -1,0 +1,49 @@
+version: "v0.4"
+project:
+  name: "Linear-size two-thirds resolving sets in ternary Hamming graphs"
+  description: "For ordinary Hamming distance on ternary words, distinct landmark sets distinguishing each distinct endpoint pair by at least two thirds of their members exist with O(d) size in all positive dimensions. In dimension at least two every nonempty such set S has |S| at least 2d+1+(3/5)log_2 |S|."
+  authors: ["John Tripodo"]
+  license: "Apache-2.0"
+  responsible_maintainers: ["John Tripodo"]
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05C12"]
+sources:
+  - title: "Linear-size two-thirds resolving sets in ternary Hamming graphs"
+    authors: ["John Tripodo"]
+    type: "original-proof"
+    relationship: "other"
+    note: "Hexagon submission 2612.04080; submitted manuscript, not yet claimed accepted."
+status:
+  scope: "The combined unconditional linear upper and logarithmic lower bounds for nonempty finite sets of distinct landmarks and ordinary Hamming-distance comparison on all distinct pairs."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      models: []
+      framework: "ChatGPT"
+      tool_setup: "Lean 4 and Mathlib, independently replayed historical proof, modern module migration, kernel and axiom checks."
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "not tracked"
+        hardware: "cloud"
+      prompting_notes: "Agent-assisted proof development, separate upper and lower verification lanes, and compatibility migration."
+  spend_usd: "not tracked"
+  notes: "Primarily AI-generated; no human mathematical checking or understanding claimed."
+fidelity:
+  divergences: "The formal headline is an existential universal linear constant and strengthened lower bound with log base two expressed as Real.log x / Real.log 2. The written fractional-support corollary is not in the selected declaration."
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Lean kernel and axiom checks; independent registry review not claimed."
+alignment:
+  namespace: "Campaign.GlobalHamming"
+  statements:
+    - source: "Linear upper bound and logarithmic lower bound"
+      lean: "Campaign.GlobalHamming.manuscript_two_sided"
+      module: "HammingPublication"
+      status: "proved"
+      note: "Conjunction of both unconditional headline results."
+acknowledgements: "Lean 4 and Mathlib."

@@ -1,5 +1,7 @@
-import GramEnergy
-import FiniteMean
+module
+public import GramEnergy
+public import FiniteMean
+@[expose] public section
 
 namespace Campaign.GaussianBudget
 open scoped BigOperators

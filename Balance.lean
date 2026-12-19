@@ -1,6 +1,9 @@
-import Triangular
-import Mathlib.Logic.Equiv.Sum
-import Mathlib.Data.Fintype.BigOperators
+module
+public import Triangular
+public import Mathlib.Algebra.Field.ZMod
+public import Mathlib.Logic.Equiv.Sum
+public import Mathlib.Data.Fintype.BigOperators
+@[expose] public section
 
 namespace Campaign.TriangularHamming
 open scoped BigOperators

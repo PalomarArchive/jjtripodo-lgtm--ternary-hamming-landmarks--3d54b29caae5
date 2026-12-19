@@ -1,5 +1,7 @@
-import OrthogonalArray
-import Mathlib.Data.Fin.Tuple.Basic
+module
+public import OrthogonalArray
+public import Mathlib.Data.Fin.Tuple.Basic
+@[expose] public section
 
 namespace Campaign.TriangularHamming
 open scoped BigOperators

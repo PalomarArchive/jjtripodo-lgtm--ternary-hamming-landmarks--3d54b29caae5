@@ -1,5 +1,7 @@
-import GaussianTaylor
-import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+module
+public import GaussianTaylor
+public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
+@[expose] public section
 
 namespace Campaign.GaussianBudget
 open scoped BigOperators

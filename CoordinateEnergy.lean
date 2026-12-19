@@ -1,4 +1,6 @@
-import PhaseUpdates
+module
+public import PhaseUpdates
+@[expose] public section
 
 namespace Campaign.GaussianBudget
 open scoped BigOperators

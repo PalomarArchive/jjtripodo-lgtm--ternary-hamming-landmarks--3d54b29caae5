@@ -1,4 +1,14 @@
-import Mathlib.LinearAlgebra.Matrix.Rank
+module
+public import Mathlib.LinearAlgebra.Matrix.Rank
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 
 namespace TernaryLower
 open scoped Matrix

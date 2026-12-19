@@ -1,5 +1,15 @@
-import LargePhaseTail
-import SeparatedSlices
+module
+public import LargePhaseTail
+public import SeparatedSlices
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 
 namespace Campaign.PhaseTail
 open scoped BigOperators
@@ -68,6 +78,5 @@ theorem actualTie_curried {l n : ℕ} {J : Type*} [Fintype J] [DecidableEq J]
   unfold actualTie sliceStatistic sliceTie
   rw [← mean_equiv (rowAppendEquiv l n),mean_prod]
   simp [rowAppendEquiv,curryCube]
-  rfl
 
 end Campaign.PhaseTail

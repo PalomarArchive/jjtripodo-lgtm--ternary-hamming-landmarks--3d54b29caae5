@@ -1,4 +1,11 @@
-import HierarchyRealization
+module
+public import HierarchyRealization
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
 
 namespace Campaign.GaussianBudget
 open scoped BigOperators

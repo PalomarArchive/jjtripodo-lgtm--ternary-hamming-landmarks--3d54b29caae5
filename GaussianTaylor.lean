@@ -1,4 +1,6 @@
-import GaussianScalar
+module
+public import GaussianScalar
+@[expose] public section
 
 namespace Campaign.GaussianBudget
 

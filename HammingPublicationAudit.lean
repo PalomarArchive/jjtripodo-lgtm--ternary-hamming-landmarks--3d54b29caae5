@@ -1,4 +1,14 @@
-import HammingPublication
+module
+public import HammingPublication
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 #print axioms TernaryLower.homogeneous_interpolation_count
 #print axioms TernaryLower.finite_off_diagonal_count
 #print axioms TernaryLower.logarithmic_tail_of_split_gram

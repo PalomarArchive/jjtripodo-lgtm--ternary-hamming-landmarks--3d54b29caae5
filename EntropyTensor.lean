@@ -1,4 +1,6 @@
-import FiniteMean
+module
+public import FiniteMean
+@[expose] public section
 
 namespace Campaign.FiniteConcentration
 open scoped BigOperators

@@ -1,7 +1,17 @@
-import Mathlib.Data.ZMod.Basic
-import Mathlib.Data.Fintype.Card
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic
+module
+public import Mathlib.Data.ZMod.Basic
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Tactic.Abel
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.FinCases
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.Ring
+@[expose] public section
 
 namespace Campaign.TriangularHamming
 open scoped BigOperators

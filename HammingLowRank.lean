@@ -1,5 +1,15 @@
-import HammingAnnihilator
-import Mathlib.LinearAlgebra.Dimension.Free
+module
+public import HammingAnnihilator
+public import Mathlib.LinearAlgebra.Dimension.Free
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 
 namespace TernaryLower
 open scoped BigOperators

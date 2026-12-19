@@ -1,5 +1,8 @@
-import Triangular
-import Mathlib.Analysis.Real.Sqrt
+module
+public import Triangular
+public import Mathlib.Analysis.Real.Sqrt
+public import Mathlib.Algebra.BigOperators.Fin
+@[expose] public section
 
 namespace Campaign.TriangularHamming
 open scoped BigOperators
@@ -40,9 +43,7 @@ theorem ternary_addition (x h : F3) :
     field_simp <;> nlinarith
 
 theorem sum_three (f : F3 → ℝ) : ∑ x : F3, f x = f 0 + f 1 + f 2 := by
-  change (∑ x : Fin 3, f x) = _
-  rw [Fin.sum_univ_three]
-  rfl
+  exact Fin.sum_univ_three (fun x : Fin 3 => f x)
 
 theorem basis_sum_zero (t : Fin 2) : ∑ x : F3, basis t x = 0 := by
   rw [sum_three]

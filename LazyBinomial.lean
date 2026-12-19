@@ -1,6 +1,14 @@
-import Kernels
-import Mathlib.Data.Nat.Choose.Central
-import Mathlib.Analysis.Real.Sqrt
+module
+public import Kernels
+public import Mathlib.Data.Nat.Choose.Central
+public import Mathlib.Analysis.Real.Sqrt
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 
 namespace Campaign.TernaryAtom
 

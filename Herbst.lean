@@ -1,4 +1,12 @@
-import LogMGF
+module
+public import LogMGF
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 
 namespace Campaign.FiniteConcentration
 open scoped BigOperators Topology

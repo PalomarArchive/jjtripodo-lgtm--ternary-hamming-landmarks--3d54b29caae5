@@ -1,5 +1,13 @@
-import ProductExpEntropy
-import Mathlib.Analysis.Calculus.Deriv.Slope
+module
+public import ProductExpEntropy
+public import Mathlib.Analysis.Calculus.Deriv.Slope
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
 
 namespace Campaign.FiniteConcentration
 open scoped BigOperators

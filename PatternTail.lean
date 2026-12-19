@@ -1,5 +1,15 @@
-import UniformBlockTail
-import PatternCounting
+module
+public import UniformBlockTail
+public import PatternCounting
+@[expose] public section
+set_option backward.isDefEq.respectTransparency false
+set_option linter.deprecated false
+set_option linter.unusedSimpArgs false
+set_option linter.unusedTactic false
+set_option linter.unreachableTactic false
+set_option linter.unnecessarySeqFocus false
+set_option linter.unusedVariables false
+set_option linter.style.haveILetI false
 
 set_option maxHeartbeats 400000
 set_option maxRecDepth 10000

@@ -1,4 +1,6 @@
-import ProductEntropy
+module
+public import ProductEntropy
+@[expose] public section
 
 namespace Campaign.FiniteConcentration
 open scoped BigOperators
